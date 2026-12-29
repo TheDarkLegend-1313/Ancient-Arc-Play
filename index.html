@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Ancient Arc · The Meridian</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="world" aria-label="Ancient Arc game"></canvas>
@@ -41,10 +41,10 @@
 </form>
 </section>
 <div id="hud" hidden>
-<section id="objective"><small></small><strong></strong><div id="progress"></div></section>
+<section id="objective"><small></small><button id="hint" type="button" hidden>Hint</button><strong></strong><div id="progress"></div></section>
 <div id="record"></div>
 <div class="half" id="red"></div><div class="half" id="blue"></div>
 </div>
 <dialog id="modal"><div id="body"></div><footer><button id="close">Back</button></footer></dialog>
-<script type="module" src="play.js"></script>
+<script type="module" src="play.js?v=2"></script>
 </body></html>

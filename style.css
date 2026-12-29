@@ -41,6 +41,9 @@ input{display:block;width:100%;margin-top:6px;padding:12px 15px;font-size:19px;l
 #objective small{display:block;font-size:12px}
 #objective strong{display:block;font-size:clamp(13px,1.3vw,17px);font-weight:520;margin-top:3px}
 #progress{position:absolute;bottom:0;left:0;background:var(--gold);height:2px}
+#hint{display:inline-flex;position:relative;z-index:2;pointer-events:auto;min-height:27px;border-radius:16px;padding:0 12px;margin-left:12px;font-size:12px;line-height:1;color:#ffdb95;background-color:#423040;border:1px solid #ba8f57;vertical-align:middle}
+#hint[aria-pressed=true]{background-color:#f1c383;color:#26152c}
+#objective:has(#hint:not([hidden])) small{display:inline-block;vertical-align:middle}
 #record{white-space:pre-line;position:absolute;top:24%;left:50%;transform:translateX(-50%);background:var(--panel);font:14px/1.6 monospace;padding:6px}
 #record:empty{display:none}
 .half{--tint:#ff768e;position:absolute;inset:0;overflow:hidden;pointer-events:none}
