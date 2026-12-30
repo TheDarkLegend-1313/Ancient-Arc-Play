@@ -8,13 +8,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Ancient Arc · The Meridian</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="world" aria-label="Ancient Arc game"></canvas>
 <div id="shade"></div>
 <aside id="toolbar">
 <button id="menuBtn" title="Game menu" aria-label="Game menu" hidden><svg><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<button id="settingsBtn" title="Settings" aria-label="Settings" hidden><svg><circle cx="12" cy="12" r="3.4"/><path d="M10 2h4l.7 2.5 2.1 1.2 2.5-.6 2 3.5-1.8 1.9v3l1.8 1.9-2 3.5-2.5-.6-2.1 1.2L14 22h-4l-.7-2.5-2.1-1.2-2.5.6-2-3.5 1.8-1.9v-3L2.7 8.6l2-3.5 2.5.6 2.1-1.2Z"/></svg></button>
 <button id="touchBtn" title="Toggle touch controls" aria-label="Touch controls"><svg><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button>
 <button id="helpBtn" title="How to play" aria-label="How to play"><svg><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .6-1 2M12 17v.3"/></svg></button>
 <button id="full" aria-label="Fullscreen" title="Fullscreen"><svg><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
@@ -46,5 +47,27 @@
 <div class="half" id="red"></div><div class="half" id="blue"></div>
 </div>
 <dialog id="modal"><div id="body"></div><footer><button id="close">Back</button></footer></dialog>
-<script type="module" src="play.js?v=2"></script>
+<dialog id="settings" aria-labelledby="settingsTitle">
+ <div class="settingsHeading">
+  <img src="mark.svg" alt=""><h2 id="settingsTitle">Settings</h2>
+  <button id="closeSettings" aria-label="Close settings" autofocus><svg><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div>
+ <section id="testing" hidden>
+  <div><label for="puzzleSelect">Split-screen testing</label><span id="testingNote">Your climb stays saved.</span></div>
+  <select id="puzzleSelect" aria-label="Choose a puzzle"></select>
+  <button id="jumpPuzzle">Start test</button>
+  <button id="endTest" hidden>End test</button>
+ </section>
+ <section id="keyboardSettings" hidden>
+  <div class="settingGuide"><span>Keyboard controls</span><button id="moreKeys">Camera keys ↓</button><button id="resetKeys">Restore defaults</button></div>
+  <div class="bindingList">
+   <table>
+    <thead><tr><th scope="col">Action</th><th scope="col">P1 · Red</th><th scope="col">P2 · Blue</th></tr></thead>
+    <tbody id="bindings"></tbody>
+   </table>
+  </div>
+ </section>
+ <footer><span id="keyNote" role="status"></span><button id="undoKeys" hidden>Undo</button><button id="settingsDone">Done</button></footer>
+</dialog>
+<script type="module" src="play.js?v=3"></script>
 </body></html>

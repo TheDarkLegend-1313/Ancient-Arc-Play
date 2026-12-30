@@ -66,6 +66,63 @@ dialog{background:#191422;border:1px solid #dbb574;color:#faeed7;max-height:90dv
 dialog::backdrop{background:#090715ae}
 dialog button{width:100%;margin-top:9px}
 table{font-size:14px;text-align:left;width:100%;border-collapse:collapse}td,th{padding:6px 3px;border-bottom:1px solid var(--line)}
+#settings{
+ --rose:#ff91a2;--sky:#8edfff;
+ width:min(680px,94vw);padding:0;border:1px solid #b18a58;border-radius:12px;
+ background:radial-gradient(ellipse at 90% 0%,#352940,transparent 52%),#191523;
+ box-shadow:0 20px 90px #0b081bcc;max-height:92dvh
+}
+#settings[open]{display:flex;flex-direction:column}
+#settings button{width:auto;min-height:36px;margin:0;font-size:14px;padding:6px 14px}
+#settings button:focus-visible,#puzzleSelect:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.settingsHeading,.settingGuide,#settings footer{display:flex;align-items:center;gap:12px;flex:none}
+.settingsHeading{padding:18px 24px 15px;border-bottom:1px solid var(--line)}
+.settingsHeading img{width:36px;height:36px}
+.settingsHeading h2{margin:0;color:#fff0cc;font-size:31px}
+#settings #closeSettings{padding:0;width:36px;margin-left:auto;border:0;color:#eac990;background:none}
+#settings #closeSettings:hover{background:#f4ca8024}
+#testing{display:flex;align-items:center;gap:10px;padding:16px 24px;background:#e8af4b0a;border-bottom:1px solid var(--line);flex:none}
+#testing label,.settingGuide span{letter-spacing:.12em;font-size:12px;text-transform:uppercase;color:var(--gold);font-weight:650}
+#testing span{display:block;color:#d5cbd5;font-size:13px;margin-top:3px}
+#puzzleSelect{flex:1;min-width:0;color:#fff2dd;background:#181322;border:1px solid #806749;border-radius:5px;font:500 14px system-ui;min-height:38px;padding:0 9px;cursor:pointer;touch-action:auto}
+#settings #jumpPuzzle,#settings #undoKeys{background:#4b352c;color:#ffe2aa;border-color:#cfa369}
+#settings #jumpPuzzle:hover,#settings #undoKeys:hover{background:#644638}
+#keyboardSettings{display:flex;flex-direction:column;min-height:185px;padding:0 24px}
+.settingGuide{padding:10px 0 4px;gap:20px;flex-wrap:wrap}
+.settingGuide span{margin-right:auto}
+#settings .settingGuide button{border:none;padding:0;color:#efd3aa;background:none;font-size:13px}
+#settings .settingGuide button:hover{text-decoration:underline}
+.bindingList{overflow:auto;scrollbar-color:#88705e #211a2b;scrollbar-width:thin;scroll-padding-top:46px;touch-action:pan-y}
+.bindingList table{table-layout:fixed;border-collapse:separate;border-spacing:0}
+.bindingList th,.bindingList td{font-weight:500;border-bottom-color:#edd49719;padding:5px 8px}
+.bindingList thead th{position:sticky;top:0;z-index:1;font-size:13px;font-weight:650;padding:9px;background:#302638;color:#e4d6c1}
+.bindingList thead th:first-child{width:36%;border-top-left-radius:5px}
+.bindingList thead th:nth-child(2){color:var(--rose);text-align:center}
+.bindingList thead th:last-child{color:var(--sky);text-align:center;border-top-right-radius:5px}
+.bindingList tbody tr:hover{background:#fff5ce06}
+#bindings button{width:100%;font-size:13px;min-height:30px;padding:4px 6px;border-color:#fbebc231;border-bottom-width:2px;background:#2b2433;font-weight:600;line-height:1.2}
+#bindings button:hover,#bindings button[aria-pressed=true]{border-color:var(--gold);color:#ffdda3;background:#50392f}
+#bindings button.changed{color:var(--gold)}
+#settings footer{border-top:1px solid var(--line);padding:14px 24px;background:#16111dc9}
+#keyNote{font-size:13px;line-height:1.4;color:#d9cfd2;flex:1}
+#settings #settingsDone{padding-inline:24px}
+#hud.testing #objective small{color:#fff3cb}
+#hud.testing #objective small:before{content:'TEST';padding:2px 6px;margin-right:10px;border-radius:3px;background:#ffcf78;color:#311b25;letter-spacing:.06em}
+@media(max-width:740px){
+ #testing{flex-wrap:wrap;padding:12px 16px}
+ #testing div{width:100%}
+ #testing span{display:inline;margin-left:8px}
+ #puzzleSelect{min-width:156px}
+ #keyboardSettings{padding:0 12px}
+ .settingsHeading,#settings footer{padding:12px 16px}
+ .bindingList th,.bindingList td{padding:4px}
+}
+@media(min-width:931px) and (orientation:landscape){
+ #objective{max-width:calc(100% - 555px)}
+}
+@media(max-width:930px) and (orientation:landscape){
+ body:has(#settingsBtn:not([hidden])) #objective{max-width:calc(100% - 262px)}
+}
 @media(max-width:930px){#objective{max-width:calc(100% - 220px);left:12px;transform:none;text-align:left}#objective small{font-size:10px}#toolbar button{width:39px;height:39px;min-height:0}}
 @media(orientation:portrait){
  #shade{background:linear-gradient(0deg,#140d1afc 8%,#140d1ad1 46%,#1e111f12 93%)}
